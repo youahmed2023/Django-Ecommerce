@@ -1,0 +1,17 @@
+# Service for the application
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-ecommerce-app
+  labels:
+    app: ecommerce-app
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Local
+  selector:
+    app: ecommerce-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  
