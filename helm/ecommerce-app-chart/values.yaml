@@ -8,7 +8,7 @@ image:
   repository: engruk/ecommerce-app
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "52478250268"
+  tag: "52480432202"
 
 ingress:
   enabled: false
