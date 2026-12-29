@@ -58,7 +58,7 @@ jobs:
         run: python -m pip install ruff
 
       - name: Run linting
-        run: ruff check .
+        run: ruff check . --exclude static_in_env
 
 
   # JOB 3: Build and Push Docker Image
