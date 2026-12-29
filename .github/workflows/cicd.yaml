@@ -15,7 +15,7 @@ jobs:
 
   # JOB 1: Install, Validate and Test
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Checkout repository
@@ -24,14 +24,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.7'
           cache: 'pip'
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install "setuptools<61" wheel
-          python -m pip install --no-build-isolation -r requirements.txt
+          python -m pip install -r requirements.txt
           python -m pip install pytest
 
       - name: Check Python syntax
@@ -43,7 +42,7 @@ jobs:
 
   # JOB 2: Code Quality
   code-quality:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Checkout repository
@@ -52,7 +51,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.7'
 
       - name: Install Ruff
         run: python -m pip install ruff
@@ -63,7 +62,7 @@ jobs:
 
   # JOB 3: Build and Push Docker Image
   push:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     needs: [build, code-quality]
 
@@ -91,7 +90,7 @@ jobs:
 
   # JOB 4: Update Helm Chart
   update-newtag-in-helm-chart:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     needs: push
 
