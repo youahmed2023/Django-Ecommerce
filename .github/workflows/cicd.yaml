@@ -24,7 +24,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.7'
+          python-version: '3.7.3'
           cache: 'pip'
 
       - name: Install dependencies
@@ -51,7 +51,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.7'
+          python-version: '3.7.3'
 
       - name: Install Ruff
         run: pip install ruff
@@ -106,8 +106,8 @@ jobs:
 
       - name: Commit and Push Changes
         run: |
-          git config --global user.email "github-actions@users.noreply.github.com"
-          git config --global user.name "github-actions"
-          git add helm/python-web-app-chart/values.yaml
+          git config --global user.email "youahmed2023@gmail.com"
+          git config --global user.name "youahmed2023"
+          git add helm/ecommerce-app-chart/values.yaml
           git diff --cached --quiet || git commit -m "Update Docker image tag"
           git push       
